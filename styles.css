@@ -1,0 +1,408 @@
+/* ============================================================
+   Infusão — estilos prontos. Você NÃO precisa mexer aqui.
+   Tudo que muda na tela deve ser feito pelo JavaScript,
+   trocando atributos, classes e textos dos elementos.
+   ============================================================ */
+
+/* ---------- reset mínimo ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; }
+
+/* ---------- cores fixas ---------- */
+:root {
+    --branco: #FFFFFF;
+    --texto-suave: rgba(255, 255, 255, 0.72);
+    --fundo-card: rgba(255, 255, 255, 0.06);
+    --borda-card: rgba(255, 255, 255, 0.16);
+    --texto-botao: #14100C;
+    --rodape: #080605;
+}
+
+/* ---------- cores que mudam com o contexto ----------
+   O JS só precisa trocar o atributo data-contexto do <html>
+   para "verde", "preto" ou "ervas". O CSS faz o resto. */
+[data-contexto="verde"] {
+    --destaque: #8FD694;
+    --fundo: linear-gradient(180deg, #2E6B3C 0%, #10261A 48%, #070E0A 100%);
+}
+
+[data-contexto="preto"] {
+    --destaque: #E9A15B;
+    --fundo: linear-gradient(180deg, #8A4A1C 0%, #2A160B 48%, #0D0704 100%);
+}
+
+[data-contexto="ervas"] {
+    --destaque: #F2839F;
+    --fundo: linear-gradient(180deg, #8C2548 0%, #2C0C18 48%, #0E0408 100%);
+}
+
+html {
+    font-size: 10px;
+    min-height: 100vh;
+    background: var(--fundo);
+    background-color: #070E0A;
+}
+
+body {
+    min-height: 100vh;
+    background: url("./imagens/pattern.svg");
+    font-family: 'Montserrat', sans-serif;
+    color: var(--branco);
+}
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- cabeçalho ---------- */
+.app__header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 4rem 1.6rem;
+}
+
+.app__logo-icone {
+    width: 3.6rem;
+    height: 3.6rem;
+}
+
+.app__logo-texto {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 3.2rem;
+    letter-spacing: 0.05rem;
+}
+
+/* ---------- banner ---------- */
+.app__banner {
+    width: min(99rem, 100% - 3.2rem);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+}
+
+.app__banner-texto {
+    max-width: 50rem;
+}
+
+.app__title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 5.2rem;
+    line-height: 130%;
+}
+
+.app__title-strong {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--destaque);
+}
+
+.app__info {
+    display: flex;
+    gap: 3.2rem;
+    margin-top: 3.2rem;
+}
+
+.app__info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-left: 1.6rem;
+    border-left: 0.3rem solid var(--destaque);
+}
+
+.app__info-label {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15rem;
+    color: var(--texto-suave);
+}
+
+.app__info-valor {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 500;
+    font-size: 2.4rem;
+}
+
+.app__image-figure {
+    flex-shrink: 0;
+}
+
+.app__image {
+    width: 40rem;
+}
+
+/* ---------- card do timer ---------- */
+.app__card-container {
+    display: flex;
+    justify-content: center;
+    padding: 0 1.6rem;
+}
+
+.app__card {
+    width: 59rem;
+    max-width: 100%;
+    margin: 6rem 0 8rem;
+    padding: 3.2rem 2.4rem;
+    border-radius: 3.2rem;
+    border: 0.2rem solid var(--borda-card);
+    background: var(--fundo-card);
+    backdrop-filter: blur(6px);
+    transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+/* Classe que o JS deve ADICIONAR quando o chá ficar pronto
+   (e REMOVER quando um novo preparo começar). */
+.app__card--pronto {
+    border-color: var(--destaque);
+    animation: pulsar 1.6s ease-in-out infinite;
+}
+
+.app__card--pronto .app__card-timer {
+    color: var(--destaque);
+}
+
+@keyframes pulsar {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50% { box-shadow: 0 0 5rem -0.5rem var(--destaque); }
+}
+
+.app__card-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.app__card-button {
+    font-size: 1.8rem;
+    line-height: 150%;
+    padding: 0.8rem 1.6rem;
+    border: none;
+    border-radius: 0.8rem;
+    background: none;
+    color: var(--branco);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.app__card-button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Classe que indica o chá selecionado */
+.app__card-button.active {
+    background: var(--destaque);
+    color: var(--texto-botao);
+    font-weight: 600;
+}
+
+/* Barra de progresso: o JS controla a largura (style.width) */
+.app__progress {
+    height: 0.6rem;
+    margin: 3.2rem 0 0;
+    border-radius: 0.3rem;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.app__progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--destaque);
+    transition: width 0.9s linear;
+}
+
+.app__card-timer {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 12rem;
+    text-align: center;
+    margin: 2.4rem 0 3.2rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.app__card-list-label {
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.app__card-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.6rem;
+    margin-top: 3.2rem;
+}
+
+.app__card-primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    min-width: 15rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 3.2rem;
+    background: var(--destaque);
+    color: var(--texto-botao);
+    font-size: 1.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.app__card-primary-button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-0.1rem);
+}
+
+.app__card-primary-button-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+.app__card-secondary-button {
+    padding: 1rem 2rem;
+    border: 0.2rem solid var(--borda-card);
+    border-radius: 3.2rem;
+    background: none;
+    color: var(--branco);
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.app__card-secondary-button:hover {
+    border-color: var(--destaque);
+}
+
+.app__card-contador {
+    margin-top: 2.4rem;
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--texto-suave);
+}
+
+.app__card-contador span {
+    font-weight: 600;
+    color: var(--destaque);
+}
+
+button:focus-visible,
+.toggle-checkbox:focus-visible + .toggle-switch {
+    outline: 0.3rem solid var(--branco);
+    outline-offset: 0.3rem;
+}
+
+/* ---------- rodapé ---------- */
+.app__footer {
+    margin-top: auto;
+    padding: 2.8rem 1.6rem;
+    background: var(--rodape);
+}
+
+.app__footer-text {
+    text-align: center;
+    font-size: 1.4rem;
+    color: rgba(182, 182, 182, 0.8);
+}
+
+/* ---------- toggle (mesmo do Fokus) ---------- */
+.toggle {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.toggle-switch {
+    display: inline-block;
+    position: relative;
+    width: 5.8rem;
+    height: 3.2rem;
+    border-radius: 1.6rem;
+    background: rgba(255, 255, 255, 0.25);
+    vertical-align: middle;
+    transition: background 0.25s;
+}
+
+.toggle-switch::before {
+    content: "";
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--branco);
+    transition: left 0.25s;
+}
+
+.toggle-checkbox:checked + .toggle-switch {
+    background: var(--destaque);
+}
+
+.toggle-checkbox:checked + .toggle-switch::before {
+    left: 3rem;
+}
+
+.toggle-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* ---------- tablets ---------- */
+@media (max-width: 1024px) {
+    .app__banner {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .app__info {
+        justify-content: center;
+    }
+
+    .app__image {
+        width: 32rem;
+    }
+}
+
+/* ---------- celulares ---------- */
+@media (max-width: 767px) {
+    .app__title {
+        font-size: 3.2rem;
+    }
+
+    .app__info {
+        gap: 2rem;
+    }
+
+    .app__info-valor {
+        font-size: 2rem;
+    }
+
+    .app__image {
+        width: 24rem;
+    }
+
+    .app__card-button {
+        font-size: 1.6rem;
+        padding: 0.6rem 1.2rem;
+    }
+
+    .app__card-timer {
+        font-size: 6.4rem;
+    }
+}

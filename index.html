@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-contexto="verde">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infusão</title>
+    <link rel="icon" href="./imagens/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Montserrat:wght@400;500;600&family=Unbounded:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./main.js" defer></script>
+</head>
+
+<body>
+    <main class="app">
+        <header class="app__header">
+            <img class="app__logo-icone" src="./imagens/logo.svg" alt="">
+            <span class="app__logo-texto">infusão</span>
+        </header>
+
+        <section class="app__banner">
+            <div class="app__banner-texto">
+                <h1 class="app__title">
+                    Uma pausa para você,<br>
+                    <strong class="app__title-strong">comece pelo chá verde.</strong>
+                </h1>
+                <ul class="app__info">
+                    <li class="app__info-item">
+                        <span class="app__info-label">Temperatura da água</span>
+                        <span id="temperatura" class="app__info-valor">80 °C</span>
+                    </li>
+                    <li class="app__info-item">
+                        <span class="app__info-label">Tempo de infusão</span>
+                        <span id="duracao" class="app__info-valor">3 min</span>
+                    </li>
+                </ul>
+            </div>
+            <figure class="app__image-figure">
+                <img class="app__image" src="./imagens/verde.svg" alt="Xícara de chá verde">
+            </figure>
+        </section>
+
+        <section class="app__card-container">
+            <div class="app__card">
+                <ul class="app__card-list">
+                    <li class="app__card-list-item">
+                        <button data-contexto="verde" class="app__card-button app__card-button--verde active">Chá verde</button>
+                    </li>
+                    <li class="app__card-list-item">
+                        <button data-contexto="preto" class="app__card-button app__card-button--preto">Chá preto</button>
+                    </li>
+                    <li class="app__card-list-item">
+                        <button data-contexto="ervas" class="app__card-button app__card-button--ervas">Ervas</button>
+                    </li>
+                </ul>
+
+                <div class="app__progress">
+                    <div id="progresso" class="app__progress-bar"></div>
+                </div>
+
+                <div id="timer" class="app__card-timer"></div>
+
+                <ul class="app__card-list">
+                    <li class="app__card-list-item">
+                        <label class="toggle">
+                            <input class="toggle-checkbox" type="checkbox" id="alternar-musica">
+                            <div class="toggle-switch"></div>
+                        </label>
+                    </li>
+                    <li class="app__card-list-item">
+                        <label class="app__card-list-label" for="alternar-musica">Música ambiente</label>
+                    </li>
+                </ul>
+
+                <div class="app__card-buttons">
+                    <button id="start-pause" class="app__card-primary-button">
+                        <img class="app__card-primary-button-icon" src="./imagens/play.svg" alt="">
+                        <span>Preparar</span>
+                    </button>
+                    <button id="recomecar" class="app__card-secondary-button">Recomeçar</button>
+                </div>
+
+                <p class="app__card-contador">
+                    Xícaras preparadas: <span id="contador">0</span>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
